@@ -103,9 +103,9 @@ function hsHas(){return Y.edisc_has?Y.edisc_has==="y":!!H("edisc_res")}
 function hsPrompt(b){
   let or=(...k)=>k.map(H).find(Boolean)||"(  )";
   switch(b){
-    case"pa":return "업로드한 활동지의 ‘자기이해’ 내용만 근거로 내 성향과 강점 3가지를 정리하고, 내 전공을 살릴 수 있는 직업 5개를 이유와 함께 추천해줘. eDISC 유형은 추측하지 마.";
+    case"pa":return "업로드한 활동지의 ‘자기이해’ 내용만 근거로 내 성향과 강점 3가지를 정리하고, 직무분석 설계도의 추천 직무 중 나와 잘 맞는 3개를 이유와 함께 골라줘. eDISC 유형은 추측하지 마.";
     case"pb":return "위 결과와 내 목표 직무를 기준으로 강점을 살릴 경험 3개, 부족한 점을 채울 경험 3개를 추천해줘. 이번 학기에 시작할 수 있는 것부터 알려줘.";
-    case"p1":return hsHas()?"업로드한 활동지, eDISC 진단 결과지, 직무탐색 PDF, 경험큐레이션 PDF 학습해.":"업로드한 활동지, 프롬프트 A·B 답변 PDF 학습해. eDISC 유형은 추측하지 마.";
+    case"p1":return hsHas()?"업로드한 활동지, eDISC 진단 결과지, 직무분석 설계도 PDF, 경험큐레이션 PDF 학습해.":"업로드한 활동지, 직무분석 설계도, 프롬프트 A·B 답변 학습해. eDISC 유형은 추측하지 마.";
     case"p2":return `나의 진로 목표는 한성대학교, ${H("grade")||"(  )"}학년, ${or("smart_ind")} 산업, ${or("smart_co")} 기업, ${or("smart_job","j1_job")} 직무야.`;
     case"p3":return "액션플랜은 학년별로 4학년까지 분기 단위로 구체화해줘. 학년에 따라 ‘이번 학기 안에 할 수 있는 작은 행동 3개’ 만들어줘.";
     case"p4":return "이 내용들을 기준으로 나의 커리어로드맵 보고서를 만들어줘.";
@@ -114,11 +114,11 @@ function hsPrompt(b){
 }
 function hsAi(){
   let has=hsHas(),p=(id,title)=>`<div class="prompt"><div class="ph"><b>${title}</b><button class="btn s" data-copy="${id}">복사</button></div><pre id="pp-${id}" data-build="${id}">${fe(ql(id))}</pre></div>`;
-  let link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  let link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,job=link("https://m.site.naver.com/2fKMf","직무분석 설계도 열기");
   return `<div class="seg" role="group" aria-label="eDISC 결과지 보유 여부"><button class="btn o" data-ed="y" aria-pressed="${has}">eDISC 결과지가 있어요</button><button class="btn o" data-ed="n" aria-pressed="${!has}">결과지가 없어요</button></div>
   <h4>1. AI에 올릴 자료 준비</h4>
-  <div class="tip">① 다음 단계에서 활동지(Word)를 내려받아 <b>PDF로 저장</b><br>${has?`② eDISC 결과지 PDF<br>③ 학과계열 직업탐색 PDF — ${link("https://ysl-cloud.github.io/eDISC-v5/","직업탐색 열기")}<br>④ 경험 큐레이션 PDF — ${link("https://ifind-ten.vercel.app","경험 큐레이션 열기")}`:"② 활동지 PDF를 AI에 올리고 <b>프롬프트 A → B</b>를 차례로 입력<br>③ A·B 답변을 PDF로 저장 (고용24 직업흥미·가치관 검사 결과가 있으면 함께 준비)"}</div>
-  ${has?"":p("pa","프롬프트 A · 성향 · 직업 찾기")+p("pb","프롬프트 B · 경험 찾기")}
+  <div class="tip">① 다음 단계에서 활동지(Word)를 내려받아 <b>PDF로 저장</b><br>${has?`② eDISC 결과지 PDF<br>③ 직무분석 설계도 PDF — ${job}<br>④ 경험 큐레이션 PDF — ${link("https://ifind-ten.vercel.app","경험 큐레이션 열기")}`:`② 직무분석 설계도 PDF — ${job} (eDISC 유형 선택은 건너뛰기)<br>③ 두 PDF를 AI에 올리고 <b>프롬프트 A → B</b>를 차례로 입력<br>④ A·B 답변을 PDF로 저장 (고용24 직업흥미·가치관 검사 결과가 있으면 함께 준비)`}<br>※ 직무분석 설계도에서 PDF 저장이 안 되면 결과를 복사해 AI에 붙여넣어도 됩니다.</div>
+  ${has?"":p("pa","프롬프트 A · 성향 · 직무 찾기")+p("pb","프롬프트 B · 경험 찾기")}
   <h4>2. 자료를 올리고, 순서대로 한 번씩 입력</h4>
   ${p("p1","2-1 학습")}
   ${p("all","내 커리어데이터 (2-1 다음에 붙여넣기 · 활동지에 없는 내용까지 전달)")}
